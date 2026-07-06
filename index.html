@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaFit - Future of Fitness</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Exo+2:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    background: #050505;
+    color: #fff;
+    font-family: 'Exo 2', sans-serif;
+    overflow-x: hidden;
+  }
+  
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at 20% 50%, #00f5ff20 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, #ff00ff20 0%, transparent 50%);
+    animation: bgMove 20s ease-in-out infinite;
+    z-index: -1;
+  }
+  @keyframes bgMove {
+    0%, 100% { transform: translate(0,0); }
+    50% { transform: translate(-30px, 30px); }
+  }
+  
+  /* Glass navbar */
+  nav {
+    position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+    width: 90%; max-width: 1200px; padding: 18px 40px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50px;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 1000;
+  }
+  .logo { font-family: 'Orbitron', sans-serif; font-size: 26px; font-weight: 800; 
+          background: linear-gradient(90deg, #00f5ff, #ff00ff); -webkit-background-clip: text; 
+          -webkit-text-fill-color: transparent; }
+  .nav-links { display: flex; gap: 35px; list-style: none; }
+  .nav-links a { color: #ddd; text-decoration: none; font-weight: 600; transition: 0.3s; }
+  .nav-links a:hover { color: #00f5ff; text-shadow: 0 0 10px #00f5ff; }
+  
+  /* Profile pic with glow */
+  .profile-pic {
+    position: absolute; top: -5px; right: -5px;
+    width: 55px; height: 55px; border-radius: 50%;
+    border: 2px solid #00f5ff; object-fit: cover;
+    box-shadow: 0 0 20px #00f5ff;
+    transition: 0.4s;
+  }
+  .profile-pic:hover { transform: scale(1.15) rotate(5deg); box-shadow: 0 0 40px #ff00ff; }
+  
+  /* Hero with glitch effect */
+  .hero {
+    height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 0 20px;
+  }
+  .hero h1 {
+    font-family: 'Orbitron', sans-serif; font-size: 90px; font-weight: 800;
+    background: linear-gradient(90deg, #fff, #00f5ff, #ff00ff, #fff);
+    background-size: 300% 300%;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: gradient 3s ease infinite;
+    margin-bottom: 25px;
+  }
+  @keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .hero p { font-size: 24px; color: #aaa; max-width: 700px; margin-bottom: 40px; }
+  
+  .btn-glow {
+    padding: 20px 55px; background: transparent; color: #00f5ff;
+    border: 2px solid #00f5ff; border-radius: 50px; font-size: 18px; font-weight: 700;
+    cursor: pointer; position: relative; overflow: hidden; transition: 0.4s;
+    font-family: 'Orbitron', sans-serif;
+  }
+  .btn-glow::before {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, #00f5ff, transparent);
+    transition: 0.5s;
+  }
+  .btn-glow:hover::before { left: 100%; }
+  .btn-glow:hover { box-shadow: 0 0 40px #00f5ff; transform: translateY(-5px); }
+  
+  section { padding: 120px 80px; }
+  .title {
+    font-family: 'Orbitron', sans-serif; font-size: 55px; text-align: center; margin-bottom: 70px;
+    background: linear-gradient(90deg, #00f5ff, #ff00ff); -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  /* Glass cards */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 35px; }
+  .glass-card {
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 50px 30px; border-radius: 25px; text-align: center;
+    transition: 0.5s; position: relative; overflow: hidden;
+  }
+  .glass-card::before {
+    content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: conic-gradient(transparent, #00f5ff, transparent 30%);
+    animation: rotate 4s linear infinite;
+  }
+  .glass-card::after {
+    content: ''; position: absolute; inset: 2px; background: #050505; border-radius: 23px;
+  }
+  .glass-card > * { position: relative; z-index: 2; }
+  @keyframes rotate { 100% { transform: rotate(360deg); } }
+  .glass-card:hover { transform: translateY(-15px); }
+  .glass-card h3 { font-size: 26px; color: #00f5ff; margin: 20px 0; }
+  
+  /* Stats section */
+  .stats { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 40px; }
+  .stat-box h2 { font-family: 'Orbitron', sans-serif; font-size: 70px; color: #ff00ff; }
+  .stat-box p { font-size: 18px; color: #888; }
+  
+  /* Pricing table */
+  .price-table {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1100px; margin: auto;
+  }
+  .price-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 30px; padding: 50px 35px; text-align: center; transition: 0.4s;
+  }
+  .price-card.featured {
+    border: 2px solid #00f5ff; transform: scale(1.08);
+    box-shadow: 0 0 50px rgba(0,245,255,0.3);
+  }
+  .price { font-family: 'Orbitron', sans-serif; font-size: 60px; color: #00f5ff; margin: 25px 0; }
+  
+  footer { padding: 50px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); color: #555; }
+  
+  @media(max-width: 768px) {
+    nav { width: 95%; padding: 15px 20px; }
+    .nav-links { display: none; }
+    .hero h1 { font-size: 50px; }
+    section { padding: 80px 20px; }
+    .profile-pic { right: -5px; width: 48px; height: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">NOVAFIT</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#stats">Stats</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <img src="profile.jpg" alt="Profile" class="profile-pic">
+</nav>
+
+<section class="hero" id="home">
+  <h1>FITNESS REDEFINED</h1>
+  <p>AI-powered training. Futuristic equipment. Results that break limits. Welcome to 2030 gym experience.</p>
+  <button class="btn-glow">Enter The Future</button>
+</section>
+
+<section id="stats">
+  <div class="stats">
+    <div class="stat-box">
+      <h2>5000+</h2>
+      <p>Members Transformed</p>
+    </div>
+    <div class="stat-box">
+      <h2>50+</h2>
+      <p>Pro Trainers</p>
+    </div>
+    <div class="stat-box">
+      <h2>24/7</h2>
+      <p>Open Access</p>
+    </div>
+    <div class="stat-box">
+      <h2>98%</h2>
+      <p>Success Rate</p>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <h2 class="title">Next-Gen Services</h2>
+  <div class="grid">
+    <div class="glass-card">
+      <h3>AI Body Scan</h3>
+      <p>3D body analysis jo tumhare muscles, fat, posture sab track karega. Weekly progress reports.</p>
+    </div>
+    <div class="glass-card">
+      <h3>VR Training</h3>
+      <p>Virtual reality workouts. Mountains pe cardio karo ya space mein boxing. Bore hone ka sawal hi nahi.</p>
+    </div>
+    <div class="glass-card">
+      <h3>Smart Equipment</h3>
+      <p>Machines jo tumhare reps, weight, form auto adjust karti hain. Injury ka risk zero.</p>
+    </div>
+    <div class="glass-card">
+      <h3>Cryo Recovery</h3>
+      <p>-110°C cryotherapy chambers. Muscle pain 3 min mein gone. Recovery 3x fast.</p>
+    </div>
+    <div class="glass-card">
+      <h3>DNA Nutrition</h3>
+      <p>DNA test ke base pe personal diet. Jo tumhare body ke liye best hai sirf wahi khao.</p>
+    </div>
+    <div class="glass-card">
+      <h3>Personal App</h3>
+      <p>Apna workout, diet, progress sab mobile app mein. Trainer 24/7 chat pe available.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <h2 class="title">Membership Plans</h2>
+  <div class="price-table">
+    <div class="price-card">
+      <h3>Starter</h3>
+      <div class="price">Rs 5K<span>/mo</span></div>
+      <p>Gym Access<br>Basic AI Scan<br>Group Classes</p>
+      <button class="btn-glow" style="padding:14px 35px; margin-top:25px;">Get Started</button>
+    </div>
+    <div class="price-card featured">
+      <h3>Quantum</h3>
+      <div class="price">Rs 9K<span>/mo</span></div>
+      <p>Everything in Starter<br>VR Training<br>Personal AI Coach<br>Cryo 4x/month</p>
+      <button class="btn-glow" style="padding:14px 35px; margin-top:25px;">Most Chosen</button>
+    </div>
+    <div class="price-card">
+      <h3>Elite X</h3>
+      <div class="price">Rs 15K<span>/mo</span></div>
+      <p>Everything in Quantum<br>DNA Nutrition<br>24/7 Access<br>Unlimited Cryo</p>
+      <button class="btn-glow" style="padding:14px 35px; margin-top:25px;">Go Elite</button>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="title">Join The Future</h2>
+  <form style="max-width:600px; margin:auto; background:rgba(255,255,255,0.04); backdrop-filter:blur(15px); 
+               padding:60px; border-radius:30px; border:1px solid rgba(255,255,255,0.1);">
+    <input type="text" placeholder="Full Name" style="width:100%; padding:18px; margin:15px 0; background:#0a0a0a; 
+           border:1px solid rgba(255,255,255,0.2); border-radius:12px; color:#fff; font-size:16px;" required>
+    <input type="tel" placeholder="WhatsApp Number" style="width:100%; padding:18px; margin:15px 0; background:#0a0a0a; 
+           border:1px solid rgba(255,255,255,0.2); border-radius:12px; color:#fff; font-size:16px;" required>
+    <textarea rows="4" placeholder="Your Fitness Goal..." style="width:100%; padding:18px; margin:15px 0; background:#0a0a0a; 
+           border:1px solid rgba(255,255,255,0.2); border-radius:12px; color:#fff; font-size:16px;" required></textarea>
+    <button type="submit" class="btn-glow" style="width:100%;">Book Free Trial</button>
+  </form>
+  <p style="text-align:center; margin-top:40px; color:#666;">📍 MM Alam Road, Faisalabad | 📞 0301-7654321 | Open 24/7</p>
+</section>
+
+<footer>
+  <p>© 2026 NovaFit | Built for the Future | Designed by Meta AI</p>
+</footer>
+
+</body>
+</html>
